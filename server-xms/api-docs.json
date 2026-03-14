@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "description": "All the requests are required to be authorized using an API Key authentication. \n Adding *x-api-key* in the header with your unique API Key as a value will grant access.\n To get your *x-api-key* [visit documentation](/server-xms/)",
-    "version": "1.0 - 2025-12-03 15:43 UTC",
+    "version": "1.0 - 2026-03-13 14:39 UTC",
     "title": "Messaging APIs",
     "termsOfService": "Terms of service",
     "contact": {},
@@ -45,6 +45,10 @@
     {
       "name": "Native API's Proxy",
       "description": "Use Native Structure for Channel API's"
+    },
+    {
+      "name": "Nexuz Customer Management",
+      "description": "Customer Management"
     },
     {
       "name": "Outbound Messages",
@@ -448,9 +452,17 @@
         ],
         "parameters": [
           {
-            "name": "csid",
+            "name": "key",
             "in": "query",
-            "description": "csid",
+            "description": "key",
+            "required": false,
+            "type": "string",
+            "default": "csid"
+          },
+          {
+            "name": "value",
+            "in": "query",
+            "description": "value",
             "required": true,
             "type": "string"
           },
@@ -1925,6 +1937,152 @@
           }
         ]
       }
+    },
+    "/xms/nexuz/api/v1/customer/profile/{profileId}": {
+      "post": {
+        "tags": [
+          "Nexuz Customer Management"
+        ],
+        "summary": "Profile Creation",
+        "description": "This API can be used to create customer profile",
+        "operationId": "createCustomerProfileUsingPOST",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "profileId",
+            "in": "path",
+            "description": "profileId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "profileUpdate",
+            "description": "profileUpdate",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NexuzCustomerUpdate"
+            }
+          },
+          {
+            "name": "x-api-id",
+            "in": "header",
+            "description": "API Id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "API Key",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«NexuzCustomerUpdate,object»"
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "X_API_KEY": []
+          }
+        ]
+      }
+    },
+    "/xms/nexuz/api/v1/customer/profile/{profile_id}": {
+      "put": {
+        "tags": [
+          "Nexuz Customer Management"
+        ],
+        "summary": "Profile Updates",
+        "description": "This API can be used to update customer profile",
+        "operationId": "updateCustomerProfileUsingPUT",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "profileId",
+            "in": "path",
+            "description": "profileId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "profileUpdate",
+            "description": "profileUpdate",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NexuzCustomerUpdate"
+            }
+          },
+          {
+            "name": "x-api-id",
+            "in": "header",
+            "description": "API Id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "API Key",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«NexuzCustomerUpdate,object»"
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "X_API_KEY": []
+          }
+        ]
+      }
     }
   },
   "securityDefinitions": {
@@ -3177,6 +3335,136 @@
       },
       "title": "ApiResponse«MapModel,object»"
     },
+    "ApiResponse«NexuzCustomerUpdate,object»": {
+      "type": "object",
+      "required": [
+        "data",
+        "details",
+        "error",
+        "errors",
+        "exception",
+        "extra",
+        "logs",
+        "message",
+        "messageKey",
+        "meta",
+        "pagination",
+        "params",
+        "path",
+        "query",
+        "redirectUrl",
+        "results",
+        "serverVersion",
+        "status",
+        "statusKey",
+        "timestamp",
+        "traceid",
+        "traces",
+        "warningKey",
+        "warnings"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/NexuzCustomerUpdate"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "error": {
+          "type": "string"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiFieldError"
+          }
+        },
+        "exception": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "object"
+        },
+        "logs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "message": {
+          "type": "string",
+          "example": "This is success message in plain english"
+        },
+        "messageKey": {
+          "type": "string",
+          "example": "MESSAGE_SUCCESS:MOBILE:12"
+        },
+        "meta": {
+          "type": "object"
+        },
+        "pagination": {
+          "$ref": "#/definitions/ApiPagination"
+        },
+        "params": {
+          "type": "object"
+        },
+        "path": {
+          "type": "string",
+          "example": "/postman/email/send"
+        },
+        "query": {
+          "type": "object"
+        },
+        "redirectUrl": {
+          "type": "string",
+          "example": "/go/to/some/other/url.html"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NexuzCustomerUpdate"
+          }
+        },
+        "serverVersion": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "example": 200
+        },
+        "statusKey": {
+          "type": "string",
+          "example": "SUCCESS"
+        },
+        "timestamp": {
+          "type": "integer",
+          "format": "int64",
+          "example": 1541276788518
+        },
+        "traceid": {
+          "type": "string"
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "warningKey": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiFieldError"
+          }
+        }
+      },
+      "title": "ApiResponse«NexuzCustomerUpdate,object»"
+    },
     "ApiResponse«OutBoundReciept,object»": {
       "type": "object",
       "required": [
@@ -3839,6 +4127,7 @@
         "action",
         "attachments",
         "bulkSessionId",
+        "call",
         "contact",
         "form",
         "logs",
@@ -3880,6 +4169,9 @@
         },
         "bulkSessionId": {
           "type": "string"
+        },
+        "call": {
+          "$ref": "#/definitions/MessageCall"
         },
         "contact": {
           "$ref": "#/definitions/ContactDTO"
@@ -5206,7 +5498,8 @@
             "MESSAGE_OUTBOUND",
             "REPLY_TIMEOUT",
             "INBOUND_TIMEOUT",
-            "OUTBOUND_TIMEOUT"
+            "OUTBOUND_TIMEOUT",
+            "SEND_TIMEOUT"
           ]
         }
       },
@@ -5623,6 +5916,53 @@
         "type": "string"
       }
     },
+    "MessageCall": {
+      "type": "object",
+      "required": [
+        "agentId",
+        "direction",
+        "duration",
+        "endStamp",
+        "event",
+        "id",
+        "sdpType",
+        "status",
+        "timestamp"
+      ],
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "endStamp": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "event": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "sdpType": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "MessageCall"
+    },
     "MessagePrompt": {
       "type": "object",
       "required": [
@@ -5947,6 +6287,40 @@
         }
       },
       "title": "MsgSession"
+    },
+    "NexuzCustomerUpdate": {
+      "type": "object",
+      "required": [
+        "additionalInfo",
+        "code",
+        "emails",
+        "name",
+        "phones"
+      ],
+      "properties": {
+        "additionalInfo": {
+          "type": "object"
+        },
+        "code": {
+          "type": "string"
+        },
+        "emails": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PBEmail"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "phones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PBPhone"
+          }
+        }
+      },
+      "title": "NexuzCustomerUpdate"
     },
     "OutBoundContact": {
       "type": "object",
