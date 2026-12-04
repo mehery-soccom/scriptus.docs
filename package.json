@@ -7,8 +7,8 @@
     "spectacle": "bin/spectacle.js"
   },
   "scripts": {
-    "build": "node bin/spectacle -l test/fixtures/cheese.png test/fixtures/cheese.yml",
-    "test": "mocha && node bin/spectacle -l test/fixtures/cheese.png test/fixtures/cheese.yml",
+    "build": "node bin/spectacle server-xms/api-docs.json -t server-xms/public -f index.html",
+    "test": "node bin/spectacle server-xms/api-docs.json -t server-xms/public -f index.html",
     "develop": "spectacle -d",
     "start": "spectacle -s"
   },
@@ -60,7 +60,7 @@
     "json-stable-stringify": "^1.0.1",
     "lodash": "^4.17.11",
     "marked": "^0.6.1",
-    "node-sass": "^9.0.0",
+    "sass": "^1.77.0",
     "sync-request": "^6.0.0",
     "tmp": "0.0.33",
     "trace": "^3.1.0"

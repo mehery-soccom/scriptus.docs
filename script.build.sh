@@ -1,3 +1,6 @@
+set -e
+cd "$(dirname "$0")"
+
 mkdir -p server-xms 
 #cd server-xms
 mkdir -p temp/ssl
@@ -12,20 +15,22 @@ node bin/spectacle  server-xms/api-docs.json -t server-xms/public -f index.html
 
 echo "widdershins"
 mkdir -p reslate/source
-widdershins --summary server-xms/api-docs.json -o reslate/source/index.md \
+npx --yes widdershins --summary server-xms/api-docs.json -o reslate/source/index.md \
 --language_tabs 'shell:Shell' 'http:HTTP' 'javascript:JS'  'python:Python' 'ruby:Ruby'  'php:PHP' 'java:Java'  'go:Go' 'csharp:C#'
 
 #exit
 
-cd reslate
-npm i
-npm run build
-cd ..
-echo  "deleting... server-xms/public2"
-rm -r server-xms/public2
-echo  "moving... to server-xms/public2"
-mv reslate/_site server-xms/public2
-echo  "removing... reslate/source/index.md"
-rm reslate/source/index.md
+if [ -f reslate/package.json ]; then
+  echo "building reslate..."
+  (cd reslate && npm i && npm run build)
+  echo "deleting... server-xms/public2"
+  rm -rf server-xms/public2
+  echo "moving... to server-xms/public2"
+  mv reslate/_site server-xms/public2
+  echo "removing... reslate/source/index.md"
+  rm -f reslate/source/index.md
+else
+  echo "Skipping reslate build: ./reslate/package.json not found (clone your Reslate site into reslate/ to produce server-xms/public2)"
+fi
 
 #cd ..

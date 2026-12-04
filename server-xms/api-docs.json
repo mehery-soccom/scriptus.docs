@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "description": "All the requests are required to be authorized using an API Key authentication. \n Adding *x-api-key* in the header with your unique API Key as a value will grant access.\n To get your *x-api-key* [visit documentation](/server-xms/)",
-    "version": "1.0 - 2026-03-13 14:39 UTC",
+    "version": "1.0 - 2026-12-04 11:36 UTC",
     "title": "Messaging APIs",
     "termsOfService": "Terms of service",
     "contact": {},
@@ -440,13 +440,78 @@
         }
       }
     },
-    "/api/v1/contact/looup": {
+    "/api/v1/contact/lookup": {
       "get": {
         "tags": [
           "Contact Management"
         ],
         "summary": "Contact Lookup",
         "operationId": "contactLookUpUsingGET",
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "description": "key",
+            "required": false,
+            "type": "string",
+            "default": "csid"
+          },
+          {
+            "name": "value",
+            "in": "query",
+            "description": "value",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "API Key",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-id",
+            "in": "header",
+            "description": "API Id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResultsMetaCompactResponse«PBContactDoc,object»"
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "X_API_KEY": []
+          }
+        ]
+      }
+    },
+    "/api/v1/contact/looup": {
+      "get": {
+        "tags": [
+          "Contact Management"
+        ],
+        "summary": "Contact Lookup",
+        "operationId": "contactLookUpUsingGET_1",
         "produces": [
           "*/*"
         ],
@@ -571,6 +636,112 @@
         ]
       }
     },
+    "/api/v1/contact/prefs/subscriptions": {
+      "post": {
+        "tags": [
+          "Contact Management"
+        ],
+        "summary": "Message Preferences",
+        "description": "Update message preference (opt-in/opt-out) for a contact on a channel. Pass channelId, messageType, optIn and exactly one of contactId, profileCode, profilePhone, profileEmail.",
+        "operationId": "updateSubscriptionPrefsUsingPOST",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "query",
+            "description": "channelId",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "messageType",
+            "in": "query",
+            "description": "messageType",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "optIn",
+            "in": "query",
+            "description": "optIn",
+            "required": true,
+            "type": "boolean"
+          },
+          {
+            "name": "contactId",
+            "in": "query",
+            "description": "contactId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "profileCode",
+            "in": "query",
+            "description": "profileCode",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "profilePhone",
+            "in": "query",
+            "description": "profilePhone",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "profileEmail",
+            "in": "query",
+            "description": "profileEmail",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "API Key",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-id",
+            "in": "header",
+            "description": "API Id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResultsMetaCompactResponse«object,object»"
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "X_API_KEY": []
+          }
+        ]
+      }
+    },
     "/api/v1/create/campaign": {
       "post": {
         "tags": [
@@ -623,6 +794,13 @@
             "name": "channelId",
             "in": "query",
             "description": "channelId",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resendType",
+            "in": "query",
+            "description": "resendType",
             "required": false,
             "type": "string"
           },
@@ -1309,6 +1487,171 @@
             "description": "OK",
             "schema": {
               "$ref": "#/definitions/ApiResponse«CampaignDto,object»"
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "X_API_KEY": []
+          }
+        ]
+      }
+    },
+    "/api/v2/media/confirm": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Confirm media after S3 PUT",
+        "description": "GET /api/v2/media/confirm?key&drive&name&caption — writes MEDIA only if the object exists in S3.",
+        "operationId": "confirmUploadUsingGET",
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "description": "key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "drive",
+            "in": "query",
+            "description": "drive",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "caption",
+            "in": "query",
+            "description": "caption",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "API Key",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-id",
+            "in": "header",
+            "description": "API Id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«Attachment,object»"
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "X_API_KEY": []
+          }
+        ]
+      }
+    },
+    "/api/v2/media/signed": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Sign direct S3 upload URL",
+        "description": "GET /api/v2/media/signed?drive&bucket&folder&name&caption — returns a short-lived PUT URL. Enqueues a delayed SQS check; Mongo MEDIA is written after the file exists in S3.",
+        "operationId": "signUploadUsingGET",
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "drive",
+            "in": "query",
+            "description": "drive",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "bucket",
+            "in": "query",
+            "description": "bucket",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "folder",
+            "in": "query",
+            "description": "folder",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "caption",
+            "in": "query",
+            "description": "caption",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "API Key",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-api-id",
+            "in": "header",
+            "description": "API Id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«MediaSign,object»"
             }
           },
           "401": {
@@ -2104,7 +2447,8 @@
         "descriptionKey",
         "field",
         "obzect",
-        "possibleValues"
+        "possibleValues",
+        "traceId"
       ],
       "properties": {
         "body": {
@@ -2139,6 +2483,9 @@
           "items": {
             "type": "object"
           }
+        },
+        "traceId": {
+          "type": "string"
         }
       },
       "title": "ApiFieldError"
@@ -2210,6 +2557,9 @@
         "push": {
           "type": "object"
         },
+        "referral": {
+          "$ref": "#/definitions/MessageReferral"
+        },
         "style": {
           "type": "object"
         },
@@ -2225,6 +2575,27 @@
         "to": {
           "description": "Either a channel-specific identifier for the receiver (e.g. MSISDN for SMS or WhatsApp channels), or email.",
           "$ref": "#/definitions/OutBoundContact"
+        },
+        "toBcc": {
+          "type": "array",
+          "description": "Optional email BCC recipients (email channels only)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toCc": {
+          "type": "array",
+          "description": "Optional email CC recipients (email channels only)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toRecipients": {
+          "type": "array",
+          "description": "Optional email To recipients (email channels only)",
+          "items": {
+            "type": "string"
+          }
         },
         "type": {
           "type": "string",
@@ -3335,6 +3706,136 @@
       },
       "title": "ApiResponse«MapModel,object»"
     },
+    "ApiResponse«MediaSign,object»": {
+      "type": "object",
+      "required": [
+        "data",
+        "details",
+        "error",
+        "errors",
+        "exception",
+        "extra",
+        "logs",
+        "message",
+        "messageKey",
+        "meta",
+        "pagination",
+        "params",
+        "path",
+        "query",
+        "redirectUrl",
+        "results",
+        "serverVersion",
+        "status",
+        "statusKey",
+        "timestamp",
+        "traceid",
+        "traces",
+        "warningKey",
+        "warnings"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/MediaSign"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "error": {
+          "type": "string"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiFieldError"
+          }
+        },
+        "exception": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "object"
+        },
+        "logs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "message": {
+          "type": "string",
+          "example": "This is success message in plain english"
+        },
+        "messageKey": {
+          "type": "string",
+          "example": "MESSAGE_SUCCESS:MOBILE:12"
+        },
+        "meta": {
+          "type": "object"
+        },
+        "pagination": {
+          "$ref": "#/definitions/ApiPagination"
+        },
+        "params": {
+          "type": "object"
+        },
+        "path": {
+          "type": "string",
+          "example": "/postman/email/send"
+        },
+        "query": {
+          "type": "object"
+        },
+        "redirectUrl": {
+          "type": "string",
+          "example": "/go/to/some/other/url.html"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MediaSign"
+          }
+        },
+        "serverVersion": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "example": 200
+        },
+        "statusKey": {
+          "type": "string",
+          "example": "SUCCESS"
+        },
+        "timestamp": {
+          "type": "integer",
+          "format": "int64",
+          "example": 1541276788518
+        },
+        "traceid": {
+          "type": "string"
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "warningKey": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ApiFieldError"
+          }
+        }
+      },
+      "title": "ApiResponse«MediaSign,object»"
+    },
     "ApiResponse«NexuzCustomerUpdate,object»": {
       "type": "object",
       "required": [
@@ -3937,6 +4438,59 @@
       },
       "title": "ApiResultsMetaCompactResponse«PBContactDoc,object»"
     },
+    "ApiResultsMetaCompactResponse«object,object»": {
+      "type": "object",
+      "required": [
+        "message",
+        "messageKey",
+        "meta",
+        "pagination",
+        "results",
+        "status",
+        "statusKey",
+        "timestamp",
+        "traceid"
+      ],
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "This is success message in plain english"
+        },
+        "messageKey": {
+          "type": "string",
+          "example": "MESSAGE_SUCCESS:MOBILE:12"
+        },
+        "meta": {
+          "type": "object"
+        },
+        "pagination": {
+          "$ref": "#/definitions/ApiPagination"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "status": {
+          "type": "string",
+          "example": 200
+        },
+        "statusKey": {
+          "type": "string",
+          "example": "SUCCESS"
+        },
+        "timestamp": {
+          "type": "integer",
+          "format": "int64",
+          "example": 1541276788518
+        },
+        "traceid": {
+          "type": "string"
+        }
+      },
+      "title": "ApiResultsMetaCompactResponse«object,object»"
+    },
     "ApprovedChannels": {
       "type": "object",
       "required": [
@@ -3969,6 +4523,7 @@
         "mediaIdInline",
         "mediaMimeType",
         "mediaName",
+        "mediaSize",
         "mediaSrc",
         "mediaSubType",
         "mediaTemplate",
@@ -4021,6 +4576,12 @@
           "type": "string",
           "example": "TransactionReceipt.pdf",
           "description": "File Name"
+        },
+        "mediaSize": {
+          "type": "integer",
+          "format": "int64",
+          "example": 245000,
+          "description": "File size in bytes"
         },
         "mediaSrc": {
           "type": "string",
@@ -4097,6 +4658,7 @@
         "campaignTitle",
         "channelId",
         "contactType",
+        "resendType",
         "templateCode"
       ],
       "properties": {
@@ -4113,6 +4675,9 @@
           "type": "string"
         },
         "contactType": {
+          "type": "string"
+        },
+        "resendType": {
           "type": "string"
         },
         "templateCode": {
@@ -4133,13 +4698,17 @@
         "logs",
         "messageId",
         "messageIdExt",
+        "messageIdPre",
         "messageIdRef",
         "messageIdResend",
+        "messageRaw",
         "messageTimestamp",
         "messageTrail",
         "meta",
         "name",
         "options",
+        "order",
+        "origin",
         "referral",
         "replyId",
         "replyIdExt",
@@ -4153,7 +4722,11 @@
         "templateId",
         "text",
         "timeout",
+        "timer",
         "timestamp",
+        "toBcc",
+        "toCc",
+        "toRecipients",
         "type",
         "vccards"
       ],
@@ -4191,10 +4764,16 @@
         "messageIdExt": {
           "type": "string"
         },
+        "messageIdPre": {
+          "type": "string"
+        },
         "messageIdRef": {
           "type": "string"
         },
         "messageIdResend": {
+          "type": "string"
+        },
+        "messageRaw": {
           "type": "string"
         },
         "messageTimestamp": {
@@ -4212,6 +4791,12 @@
         },
         "options": {
           "type": "object"
+        },
+        "order": {
+          "$ref": "#/definitions/MessageOrder"
+        },
+        "origin": {
+          "$ref": "#/definitions/MessageOrigin"
         },
         "referral": {
           "$ref": "#/definitions/MessageReferral"
@@ -4256,9 +4841,30 @@
         "timeout": {
           "$ref": "#/definitions/MessageTimeout"
         },
+        "timer": {
+          "$ref": "#/definitions/LogTimer"
+        },
         "timestamp": {
           "type": "integer",
           "format": "int64"
+        },
+        "toBcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toCc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toRecipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "type": {
           "type": "string"
@@ -4747,7 +5353,8 @@
         "profilePic",
         "sessionId",
         "tenant",
-        "userid"
+        "userid",
+        "vcallMeta"
       ],
       "properties": {
         "channelType": {
@@ -4857,6 +5464,9 @@
         },
         "userid": {
           "type": "string"
+        },
+        "vcallMeta": {
+          "$ref": "#/definitions/VCallMeta"
         }
       },
       "title": "ContactDTO"
@@ -5146,6 +5756,70 @@
       "type": "object",
       "title": "Enum"
     },
+    "FileStore": {
+      "type": "object",
+      "required": [
+        "blockSize",
+        "readOnly",
+        "totalSpace",
+        "unallocatedSpace",
+        "usableSpace"
+      ],
+      "properties": {
+        "blockSize": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "totalSpace": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "unallocatedSpace": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "usableSpace": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "FileStore"
+    },
+    "FileSystem": {
+      "type": "object",
+      "required": [
+        "fileStores",
+        "open",
+        "readOnly",
+        "rootDirectories",
+        "separator",
+        "userPrincipalLookupService"
+      ],
+      "properties": {
+        "fileStores": {
+          "$ref": "#/definitions/Iterable«FileStore»"
+        },
+        "open": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "rootDirectories": {
+          "$ref": "#/definitions/Iterable«Path»"
+        },
+        "separator": {
+          "type": "string"
+        },
+        "userPrincipalLookupService": {
+          "$ref": "#/definitions/UserPrincipalLookupService"
+        }
+      },
+      "title": "FileSystem"
+    },
     "FormReply": {
       "type": "object",
       "required": [
@@ -5338,6 +6012,7 @@
           "description": "Contact Type",
           "enum": [
             "SMS",
+            "RCS",
             "OA",
             "EMAIL",
             "WHATSAPP",
@@ -5347,6 +6022,7 @@
             "WEBSITE",
             "TWITTER",
             "INSTAGRAM",
+            "APPLICATION",
             "DUMMY",
             "EMPTY"
           ]
@@ -5499,7 +6175,8 @@
             "REPLY_TIMEOUT",
             "INBOUND_TIMEOUT",
             "OUTBOUND_TIMEOUT",
-            "SEND_TIMEOUT"
+            "SEND_TIMEOUT",
+            "CLICKPOST_TRACKING"
           ]
         }
       },
@@ -5749,6 +6426,11 @@
         "timestamp"
       ],
       "properties": {
+        "campaignId": {
+          "type": "string",
+          "example": "campaignId",
+          "description": "Campaign id when the message was sent as part of a campaign"
+        },
         "contact": {
           "$ref": "#/definitions/InBoundContact"
         },
@@ -5794,6 +6476,10 @@
           "format": "int64",
           "example": 156753339076,
           "description": "message-timestamp"
+        },
+        "xMessageId": {
+          "type": "string",
+          "description": "Cross-channel message id from outbound referral (avoids extra lookup)."
         }
       },
       "title": "InBoundMsgStatus"
@@ -5878,6 +6564,51 @@
       },
       "title": "InBoundWrapper"
     },
+    "Iterable«FileStore»": {
+      "type": "object",
+      "title": "Iterable«FileStore»"
+    },
+    "Iterable«Path»": {
+      "type": "object",
+      "title": "Iterable«Path»"
+    },
+    "LogEntry": {
+      "type": "object",
+      "required": [
+        "duration",
+        "label"
+      ],
+      "properties": {
+        "duration": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "title": "LogEntry"
+    },
+    "LogTimer": {
+      "type": "object",
+      "required": [
+        "lastTime",
+        "logs"
+      ],
+      "properties": {
+        "lastTime": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "logs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LogEntry"
+          }
+        }
+      },
+      "title": "LogTimer"
+    },
     "MapModel": {
       "type": "object",
       "required": [
@@ -5915,6 +6646,149 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "MediaSign": {
+      "type": "object",
+      "required": [
+        "attachmentId",
+        "drive",
+        "expiresIn",
+        "headers",
+        "key",
+        "mediaCaption",
+        "mediaCode",
+        "mediaId",
+        "mediaIdExt",
+        "mediaIdInline",
+        "mediaMimeType",
+        "mediaName",
+        "mediaSize",
+        "mediaSrc",
+        "mediaSubType",
+        "mediaTemplate",
+        "mediaTemplateStyle",
+        "mediaType",
+        "mediaURL",
+        "method",
+        "uploadUrl"
+      ],
+      "properties": {
+        "attachmentId": {
+          "type": "string",
+          "example": "23m234233232323",
+          "description": "Unique Attachment Id"
+        },
+        "drive": {
+          "type": "string",
+          "example": "Drive02",
+          "description": "Drive Code"
+        },
+        "expiresIn": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "key": {
+          "type": "string"
+        },
+        "mediaCaption": {
+          "type": "string",
+          "example": "Transaction Receipt",
+          "description": "Media Caption"
+        },
+        "mediaCode": {
+          "type": "string",
+          "example": "ABC_PROMO",
+          "description": "QuickMedia Code"
+        },
+        "mediaId": {
+          "type": "string",
+          "example": "23m234233232323",
+          "description": "Media ID generated by Service"
+        },
+        "mediaIdExt": {
+          "type": "string",
+          "example": "23m234233232323ext",
+          "description": "Media ID generated by Channel"
+        },
+        "mediaIdInline": {
+          "type": "string",
+          "example": "23m234233232323inline",
+          "description": "Media ID used by Message for inline/part of body content"
+        },
+        "mediaMimeType": {
+          "type": "string",
+          "example": "image/png",
+          "description": "Mime Type"
+        },
+        "mediaName": {
+          "type": "string",
+          "example": "TransactionReceipt.pdf",
+          "description": "File Name"
+        },
+        "mediaSize": {
+          "type": "integer",
+          "format": "int64",
+          "example": 245000,
+          "description": "File size in bytes"
+        },
+        "mediaSrc": {
+          "type": "string",
+          "example": "https://client.service.com/docs/media/12.png",
+          "description": "Media URL generated by Channel"
+        },
+        "mediaSubType": {
+          "type": "string",
+          "example": "IMAGE",
+          "description": "Media SubType Type",
+          "enum": [
+            "STORY_MENTION",
+            "SHARE",
+            "bg_voice etc"
+          ]
+        },
+        "mediaTemplate": {
+          "type": "string",
+          "example": "Hi <b>John</b>, this is your <i>image</i>",
+          "description": "Media Template"
+        },
+        "mediaTemplateStyle": {
+          "type": "string",
+          "example": "background-color:white;width:400px;min-height:200px",
+          "description": "Media Template Wrapper"
+        },
+        "mediaType": {
+          "type": "string",
+          "example": "IMAGE",
+          "description": "Media Type",
+          "enum": [
+            "IMAGE",
+            "DOCUMENT",
+            "TEXT",
+            "PDF",
+            "VIDEO",
+            "URL",
+            "AUDIO"
+          ]
+        },
+        "mediaURL": {
+          "type": "string",
+          "example": "https://client.service.com/docs/media/12.png",
+          "description": "Media URL generated by Service"
+        },
+        "method": {
+          "type": "string"
+        },
+        "uploadUrl": {
+          "type": "string"
+        }
+      },
+      "title": "MediaSign"
     },
     "MessageCall": {
       "type": "object",
@@ -5963,6 +6837,46 @@
       },
       "title": "MessageCall"
     },
+    "MessageOrder": {
+      "type": "object",
+      "required": [
+        "orderId",
+        "status",
+        "statusBucket",
+        "statusCode"
+      ],
+      "properties": {
+        "orderId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "statusBucket": {
+          "type": "string"
+        },
+        "statusCode": {
+          "type": "string"
+        }
+      },
+      "title": "MessageOrder"
+    },
+    "MessageOrigin": {
+      "type": "object",
+      "required": [
+        "appType",
+        "appVenv"
+      ],
+      "properties": {
+        "appType": {
+          "type": "string"
+        },
+        "appVenv": {
+          "type": "string"
+        }
+      },
+      "title": "MessageOrigin"
+    },
     "MessagePrompt": {
       "type": "object",
       "required": [
@@ -5989,6 +6903,7 @@
       "required": [
         "body",
         "bulkId",
+        "channelId",
         "imageUrl",
         "info",
         "mediaCaption",
@@ -5997,10 +6912,12 @@
         "mediaUrl",
         "messageId",
         "messageIdExt",
+        "sessionId",
         "sourceCategory",
         "sourceId",
         "sourceType",
         "sourceUrl",
+        "templateCode",
         "thumbUrl",
         "title"
       ],
@@ -6009,6 +6926,9 @@
           "type": "string"
         },
         "bulkId": {
+          "type": "string"
+        },
+        "channelId": {
           "type": "string"
         },
         "imageUrl": {
@@ -6033,6 +6953,9 @@
           "type": "string"
         },
         "messageIdExt": {
+          "type": "string"
+        },
+        "sessionId": {
           "type": "string"
         },
         "sourceCategory": {
@@ -6062,6 +6985,9 @@
           ]
         },
         "sourceUrl": {
+          "type": "string"
+        },
+        "templateCode": {
           "type": "string"
         },
         "thumbUrl": {
@@ -6147,6 +7073,7 @@
         "resolved",
         "routingId",
         "sessionStamp",
+        "status",
         "ticketHash"
       ],
       "properties": {
@@ -6180,6 +7107,9 @@
         "sessionStamp": {
           "type": "integer",
           "format": "int64"
+        },
+        "status": {
+          "type": "string"
         },
         "ticketHash": {
           "type": "string"
@@ -6230,6 +7160,7 @@
           "description": "Contact Type",
           "enum": [
             "SMS",
+            "RCS",
             "OA",
             "EMAIL",
             "WHATSAPP",
@@ -6239,6 +7170,7 @@
             "WEBSITE",
             "TWITTER",
             "INSTAGRAM",
+            "APPLICATION",
             "DUMMY",
             "EMPTY"
           ]
@@ -6615,6 +7547,7 @@
         "contact",
         "contacts",
         "csid",
+        "dump",
         "files",
         "filters",
         "footer",
@@ -6632,12 +7565,15 @@
         "message",
         "messageId",
         "messageIdExt",
+        "messageIdPre",
         "messageIdRef",
         "messageIdResend",
         "messageTimestamp",
         "meta",
         "model",
         "options",
+        "order",
+        "origin",
         "priority",
         "profileid",
         "prompt",
@@ -6648,6 +7584,8 @@
         "replyId",
         "replyIdExt",
         "replyTo",
+        "resendBulkSessionId",
+        "resendType",
         "route",
         "scheduler",
         "session",
@@ -6656,10 +7594,15 @@
         "stamps",
         "status",
         "subject",
+        "superBulkSessionId",
         "templateExt",
         "timeout",
+        "timer",
         "timestamp",
         "to",
+        "toBcc",
+        "toCc",
+        "toRecipients",
         "trace",
         "type",
         "vccards"
@@ -6702,10 +7645,13 @@
         "csid": {
           "type": "string"
         },
+        "dump": {
+          "$ref": "#/definitions/RestMapModel"
+        },
         "files": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/PostManFile"
+            "type": "file"
           }
         },
         "filters": {
@@ -6768,6 +7714,9 @@
         "messageIdExt": {
           "type": "string"
         },
+        "messageIdPre": {
+          "type": "string"
+        },
         "messageIdRef": {
           "type": "string"
         },
@@ -6786,6 +7735,12 @@
         },
         "options": {
           "type": "object"
+        },
+        "order": {
+          "$ref": "#/definitions/MessageOrder"
+        },
+        "origin": {
+          "$ref": "#/definitions/MessageOrigin"
         },
         "priority": {
           "type": "integer",
@@ -6818,6 +7773,12 @@
         "replyTo": {
           "type": "object"
         },
+        "resendBulkSessionId": {
+          "type": "string"
+        },
+        "resendType": {
+          "type": "string"
+        },
         "route": {
           "$ref": "#/definitions/MessageRouter"
         },
@@ -6844,25 +7805,28 @@
           "type": "string",
           "enum": [
             "SCHLD",
+            "QUED",
             "CRTD",
+            "CRTD_EXC",
             "INIT",
             "DRFTD",
+            "SEND",
             "SENT",
             "SENT_ERR",
             "SENT_EXC",
             "SENTX",
             "SENTX_ERR",
-            "DLVRD",
-            "READ",
-            "CLKD",
-            "RPLD",
             "NSENT",
             "BLCKD",
             "BNCD",
             "LIMIT",
             "FAILD",
-            "DELTD",
             "CCWIN",
+            "DLVRD",
+            "READ",
+            "CLKD",
+            "RPLD",
+            "DELTD",
             "RECEIVD",
             "CONSUMED",
             "FORWARDED",
@@ -6875,17 +7839,41 @@
         "subject": {
           "type": "string"
         },
+        "superBulkSessionId": {
+          "type": "string"
+        },
         "templateExt": {
           "$ref": "#/definitions/BasicExternalTemplate"
         },
         "timeout": {
           "$ref": "#/definitions/MessageTimeout"
         },
+        "timer": {
+          "$ref": "#/definitions/LogTimer"
+        },
         "timestamp": {
           "type": "integer",
           "format": "int64"
         },
         "to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toBcc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toCc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toRecipients": {
           "type": "array",
           "items": {
             "type": "string"
@@ -6952,6 +7940,7 @@
     "PBContactDoc": {
       "type": "object",
       "required": [
+        "changestamp",
         "contactId",
         "csid",
         "email",
@@ -6960,6 +7949,10 @@
         "type"
       ],
       "properties": {
+        "changestamp": {
+          "type": "integer",
+          "format": "int64"
+        },
         "contactId": {
           "type": "string"
         },
@@ -6979,6 +7972,7 @@
           "type": "string",
           "enum": [
             "SMS",
+            "RCS",
             "OA",
             "EMAIL",
             "WHATSAPP",
@@ -6988,6 +7982,7 @@
             "WEBSITE",
             "TWITTER",
             "INSTAGRAM",
+            "APPLICATION",
             "DUMMY",
             "EMPTY"
           ]
@@ -7293,6 +8288,39 @@
       },
       "title": "PBWork"
     },
+    "Path": {
+      "type": "object",
+      "required": [
+        "absolute",
+        "fileName",
+        "fileSystem",
+        "nameCount",
+        "parent",
+        "root"
+      ],
+      "properties": {
+        "absolute": {
+          "type": "boolean"
+        },
+        "fileName": {
+          "$ref": "#/definitions/Path"
+        },
+        "fileSystem": {
+          "$ref": "#/definitions/FileSystem"
+        },
+        "nameCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "parent": {
+          "$ref": "#/definitions/Path"
+        },
+        "root": {
+          "$ref": "#/definitions/Path"
+        }
+      },
+      "title": "Path"
+    },
     "PostManFile": {
       "type": "object",
       "required": [
@@ -7301,6 +8329,7 @@
         "contentLength",
         "contentType",
         "converter",
+        "empty",
         "extension",
         "fileFormat",
         "fileType",
@@ -7309,8 +8338,11 @@
         "model",
         "name",
         "options",
+        "originalFilename",
         "password",
         "path",
+        "size",
+        "tempPath",
         "template",
         "thumb",
         "title",
@@ -7341,6 +8373,9 @@
             "ITEXT7",
             "JASPER"
           ]
+        },
+        "empty": {
+          "type": "boolean"
         },
         "extension": {
           "type": "string"
@@ -7406,11 +8441,21 @@
         "options": {
           "type": "object"
         },
+        "originalFilename": {
+          "type": "string"
+        },
         "password": {
           "type": "string"
         },
         "path": {
           "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "tempPath": {
+          "$ref": "#/definitions/Path"
         },
         "template": {
           "$ref": "#/definitions/CommonTemplateMeta"
@@ -7426,6 +8471,42 @@
         }
       },
       "title": "PostManFile"
+    },
+    "RestMapModel": {
+      "type": "object",
+      "required": [
+        "meta",
+        "request",
+        "response"
+      ],
+      "properties": {
+        "meta": {
+          "type": "object"
+        },
+        "request": {
+          "$ref": "#/definitions/RestObjectRequest«MapModel»"
+        },
+        "response": {
+          "$ref": "#/definitions/RestObjectRequest«MapModel»"
+        }
+      },
+      "title": "RestMapModel"
+    },
+    "RestObjectRequest«MapModel»": {
+      "type": "object",
+      "required": [
+        "body",
+        "status"
+      ],
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/MapModel"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "title": "RestObjectRequest«MapModel»"
     },
     "SessionAssigned": {
       "type": "object",
@@ -7563,7 +8644,8 @@
         "organizations",
         "persons",
         "sentimentScore",
-        "sentiments"
+        "sentiments",
+        "weights"
       ],
       "properties": {
         "categories": {
@@ -7616,6 +8698,13 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -7724,6 +8813,27 @@
         }
       },
       "title": "TptInfo"
+    },
+    "UserPrincipalLookupService": {
+      "type": "object",
+      "title": "UserPrincipalLookupService"
+    },
+    "VCallMeta": {
+      "type": "object",
+      "required": [
+        "grantedAt",
+        "permission"
+      ],
+      "properties": {
+        "grantedAt": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "permission": {
+          "type": "boolean"
+        }
+      },
+      "title": "VCallMeta"
     },
     "WebhookUrlRequest": {
       "type": "object",
